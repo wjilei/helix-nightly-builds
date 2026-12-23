@@ -1,8 +1,8 @@
-# Helix master 自动构建
+# Helix myhelix 自动构建
 
-[![Build Helix master](https://github.com/wjilei/helix-nightly-builds/actions/workflows/build.yml/badge.svg)](https://github.com/wjilei/helix-nightly-builds/actions/workflows/build.yml)
+[![Build Helix myhelix](https://github.com/wjilei/helix-nightly-builds/actions/workflows/build.yml/badge.svg)](https://github.com/wjilei/helix-nightly-builds/actions/workflows/build.yml)
 
-为 [helix-editor/helix](https://github.com/helix-editor/helix) 的 `master` 提供**非官方**构建。不修改上游源代码，不代表 Helix 官方。
+为 [wjilei/helix](https://github.com/wjilei/helix/tree/myhelix) 的 `myhelix` 分支提供**非官方**构建。不修改上游源代码，不代表 Helix 官方。
 
 ## 下载与安装
 
@@ -26,14 +26,14 @@ Linux 构建环境为 Ubuntu 22.04 x64，兼容性以包内声明的依赖及实
 
 ## 自动更新
 
-- 每周一北京时间 **10:23**（UTC 02:23）检查上游 `master`。
+- 每周一北京时间 **10:23**（UTC 02:23）检查上游 `myhelix`。
 - 与最近成功发布的源码提交相同，则跳过；上次失败的构建会在下次重试。
 - 修改工作流或构建脚本推送到 `main`，会自动构建。
 - 两个平台编译及安装包冒烟检查全部通过后，才发布新的预发布版本。旧版保留，不会因构建失败被覆盖。
 - 使用 GitHub 标准托管运行器，公开仓库正常使用免费；无需服务器、付费运行器或额外令牌。
 - Actions 中转产物只保存 7 天；正式下载文件保存在 Releases。
 
-手动触发：进入 **Actions → Build Helix master → Run workflow**。勾选 `force` 可强制重新构建。
+手动触发：进入 **Actions → Build Helix myhelix → Run workflow**。勾选 `force` 可强制重新构建。
 
 ```sh
 gh workflow run build.yml --repo wjilei/helix-nightly-builds -f force=true
@@ -52,7 +52,7 @@ sha256sum -c SHA256SUMS
 
 Windows 可使用 `Get-FileHash .\helix-windows-x64.zip -Algorithm SHA256`，与 `SHA256SUMS` 比较。
 
-工作流中的 Actions 固定到提交 SHA；第三方 Rust 依赖使用上游 `Cargo.lock`。上游 master、Rust stable、外部语法仓库仍会变化，构建可能失败；本项目不提供稳定版承诺。Windows 包不含付费代码签名，下载时可能显示系统信誉提示。
+工作流中的 Actions 固定到提交 SHA；第三方 Rust 依赖使用上游 `Cargo.lock`。上游 myhelix、Rust stable、外部语法仓库仍会变化，构建可能失败；本项目不提供稳定版承诺。Windows 包不含付费代码签名，下载时可能显示系统信誉提示。
 
 Helix 使用 MPL-2.0，许可证保留于 Windows 包及随附源码中。外部语法解析器保留各自上游许可证。
 

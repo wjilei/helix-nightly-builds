@@ -51,7 +51,9 @@ class PackageTests(unittest.TestCase):
 
     def test_build_info_includes_exact_source_and_no_local_paths(self):
         info = package.build_info("b" * 40)
-        self.assertIn("https://github.com/helix-editor/helix/tree/" + "b" * 40, info)
+        self.assertIn("https://github.com/wjilei/helix/tree/" + "b" * 40, info)
+        self.assertIn("https://github.com/wjilei/helix/archive/" + "b" * 40 + ".tar.gz", info)
+        self.assertIn("myhelix", info)
         self.assertIn("Unofficial", info)
         self.assertNotIn(str(self.root), info)
 

@@ -8,10 +8,10 @@ from pathlib import Path
 
 def build_info(sha):
     return (
-        "Unofficial Helix master build (not an official Helix release).\n"
+        "Unofficial Helix myhelix build.\n"
         f"Upstream commit: {sha}\n"
-        f"Source: https://github.com/helix-editor/helix/tree/{sha}\n"
-        f"Source archive: https://github.com/helix-editor/helix/archive/{sha}.tar.gz\n"
+        f"Source: https://github.com/wjilei/helix/tree/{sha}\n"
+        f"Source archive: https://github.com/wjilei/helix/archive/{sha}.tar.gz\n"
         "Helix license: MPL-2.0; see LICENSE.\n"
         "Bundled grammar components retain their upstream licenses.\n"
         "Language servers are not included.\n"

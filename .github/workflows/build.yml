@@ -1,4 +1,4 @@
-name: Build Helix master
+name: Build Helix myhelix
 
 on:
   schedule:
@@ -21,7 +21,7 @@ permissions:
   contents: read
 
 concurrency:
-  group: helix-master-release
+  group: helix-myhelix-release
   cancel-in-progress: false
 
 env:
@@ -50,7 +50,7 @@ jobs:
         shell: bash
         run: |
           set -euo pipefail
-          sha=$(gh api repos/helix-editor/helix/commits/master --jq .sha)
+          sha=$(gh api repos/wjilei/helix/commits/myhelix --jq .sha)
           short=${sha:0:12}
           timestamp=$(date -u +%Y%m%d%H%M%S)
           echo "sha=$sha" >> "$GITHUB_OUTPUT"
@@ -91,7 +91,7 @@ jobs:
       - name: Checkout exact upstream revision
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
-          repository: helix-editor/helix
+          repository: wjilei/helix
           ref: ${{ needs.prepare.outputs.sha }}
           path: upstream
           persist-credentials: false
@@ -181,13 +181,13 @@ jobs:
           test -s dist/helix-windows-x64.zip
           test -s dist/helix-linux-x64.deb
           curl --fail --location --retry 3 \
-            "https://api.github.com/repos/helix-editor/helix/tarball/$UPSTREAM_SHA" \
+            "https://api.github.com/repos/wjilei/helix/tarball/$UPSTREAM_SHA" \
             --output dist/helix-source.tar.gz
           tar -tzf dist/helix-source.tar.gz > /dev/null
           cat > dist/BUILD-INFO.txt <<EOF
-          Unofficial Helix master build; not an official Helix release.
+          Unofficial Helix myhelix build.
           Upstream commit: $UPSTREAM_SHA
-          Source: https://github.com/helix-editor/helix/tree/$UPSTREAM_SHA
+          Source: https://github.com/wjilei/helix/tree/$UPSTREAM_SHA
           License: MPL-2.0 (see LICENSE in the source archive and Windows package).
           Linux build environment: Ubuntu 22.04 x64.
           Workflow: https://github.com/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID
@@ -200,7 +200,7 @@ jobs:
         run: |
           set -euo pipefail
           cat > notes.md <<EOF
-          Unofficial automated build of [helix-editor/helix master](https://github.com/helix-editor/helix).
+          Unofficial automated build of [wjilei/helix myhelix](https://github.com/wjilei/helix/tree/myhelix).
 
           Upstream commit: $UPSTREAM_SHA
 
@@ -211,10 +211,10 @@ jobs:
           - Source code is provided in \`helix-source.tar.gz\`; see its LICENSE (MPL-2.0).
           - Verify downloads with \`SHA256SUMS\`.
 
-          [Source revision](https://github.com/helix-editor/helix/tree/$UPSTREAM_SHA) | [Build log](https://github.com/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID)
+          [Source revision](https://github.com/wjilei/helix/tree/$UPSTREAM_SHA) | [Build log](https://github.com/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID)
           EOF
           gh release create "$RELEASE_TAG" dist/* --repo "$GITHUB_REPOSITORY" \
-            --target "$GITHUB_SHA" --title "Helix master ${UPSTREAM_SHA:0:12}" \
+            --target "$GITHUB_SHA" --title "Helix myhelix ${UPSTREAM_SHA:0:12}" \
             --notes-file notes.md --draft --prerelease --latest=false
           gh release edit "$RELEASE_TAG" --repo "$GITHUB_REPOSITORY" --draft=false
           echo "Published: https://github.com/$GITHUB_REPOSITORY/releases/tag/$RELEASE_TAG" >> "$GITHUB_STEP_SUMMARY"
